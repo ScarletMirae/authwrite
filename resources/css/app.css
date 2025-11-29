@@ -1,0 +1,137 @@
+/* resources/css/app.css - Tailwind + Theme + Starfield (semi-clean) */
+
+/* Tailwind core (MUST be first) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------
+   Theme variables (light)
+   ------------------------- */
+:root{
+  --brand-1: #5c27a3;
+  --brand-2: #7b3fe4;
+  --accent: #ffd86b;
+  --bg: #f5f6fb;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #6b6b7a;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui;
+}
+
+/* Dark theme overrides */
+body.theme-dark{
+  --brand-1: #9b7bff;
+  --brand-2: #7b63e4;
+  --accent: #ffd86b;
+  --bg: #0b0b12;
+  --card: #0f1220;
+  --text: #e9eef8;
+  --muted: #9aa0b4;
+}
+
+/* Basic page */
+html,body { height: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  transition: background .28s ease, color .28s ease;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  margin: 0;
+}
+
+/* Ensure UI sits above starfield */
+.wrap, .topbar, .sidebar, .mainpane, .footer { position: relative; z-index: 10; }
+
+/* Topbar / minor defaults for Tailwind components (keeps look consistent) */
+.topbar { background: linear-gradient(90deg,var(--brand-1),var(--brand-2)); color: white; }
+
+/* Theme toggle (floating) */
+.theme-toggle{
+  position: fixed;
+  right: 18px;
+  bottom: 88px;
+  z-index: 1400;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.03));
+  color: var(--text);
+  box-shadow: 0 8px 22px rgba(10,10,30,0.08);
+  transition: transform .15s ease, background .2s ease;
+}
+.theme-toggle:hover{ transform: translateY(-4px); }
+
+/* -------------------------
+   STARFIELD
+   ------------------------- */
+#starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* star base */
+.star {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, rgba(255,255,255,0.6));
+  opacity: 0.9;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255,255,255,0.9);
+  transform: translateY(-20px) translateX(0) rotate(0deg);
+  animation: fall linear forwards;
+  will-change: transform, opacity;
+}
+
+/* larger meteor */
+.star.big {
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 10px rgba(255,255,255,1);
+}
+
+/* fall animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-20vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(30vw) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+/* small responsive tweak */
+@media (max-width:900px){
+  .theme-toggle{ right:12px; bottom:72px; }
+}
+#starfield {
+  z-index: -50 !important;
+  opacity: 1 !important;
+}
+.star {
+  opacity: 1 !important;
+  box-shadow: 0 0 12px rgba(255,255,255,1) !important;
+}
+/* Starfield canvas visibility & brightness tweaks */
+#starfield { z-index: -50 !important; position: fixed; inset: 0; pointer-events: none; }
+#starfield canvas { display:block; width:100%; height:100%; }
+
+/* stronger star visuals when behind light backgrounds */
+.star, /* legacy fallback if any */ .premium-star {
+  opacity: 1 !important;
+  box-shadow: 0 0 10px rgba(255,255,255,0.95) !important;
+}

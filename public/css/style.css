@@ -1,0 +1,495 @@
+/* public/css/style.css - UI / legacy styles (cleaned + dark-sync + bonuses) */
+
+/* Reset small */
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --brand-1:#5c27a3;
+  --brand-2:#7b3fe4;
+  --accent:#ffd86b;
+  --muted:#6b6b7a;
+
+  /* theme palette (fallback) */
+  --bg: #f9f9fb;
+  --card: #ffffff;
+  --text: #222;
+  --card-elev: rgba(10,10,30,0.06);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Dark overrides (these are updated from app.css variables) */
+body.theme-dark {
+  --bg: #0b0b12;
+  --card: #0f1220;
+  --text: #e9eef8;
+  --card-elev: rgba(0,0,0,0.36);
+  --glass: rgba(255,255,255,0.03);
+  --muted: #9aa0b4;
+}
+
+/* Body fallback (used when not running Vite) */
+body{
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition: background .28s ease, color .28s ease;
+}
+
+/* Topbar / Navbar */
+.topbar {
+  background: linear-gradient(135deg,var(--brand-1),var(--brand-2));
+  color: #fff;
+  padding: 14px 0;
+  box-shadow: 0 6px 18px rgba(92,39,163,0.06);
+}
+.topbar .logo { font-weight:700; font-size:1.25rem; padding-left:1rem; }
+.topbar .nav-actions { display:flex; gap:12px; align-items:center; }
+
+/* Container & wrap */
+.wrap{ display:flex; gap:20px; max-width:1200px; margin:22px auto; padding:0 16px; align-items:flex-start; }
+
+/* Sidebar */
+.sidebar{
+  width:240px;
+  background: var(--card);
+  border-radius:12px;
+  padding:14px;
+  box-shadow: 0 8px 26px var(--card-elev);
+  transition: background .28s ease, box-shadow .28s ease, color .28s ease;
+}
+.sidebar h4{ color:var(--brand-1); margin-bottom:8px; }
+.side-link{
+  display:flex; align-items:center; gap:10px; padding:10px; border-radius:8px; color:var(--text);
+  text-decoration:none; margin-bottom:8px; font-weight:600;
+  transition: background .18s ease, transform .12s ease;
+}
+.side-link:hover{
+  background: linear-gradient(90deg, rgba(92,39,163,0.06), rgba(123,63,228,0.04));
+  transform: translateY(-2px);
+}
+
+/* Main pane & hero */
+.mainpane{ flex:1; }
+.hero-card{
+  background: var(--card);
+  padding:18px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  box-shadow:0 12px 30px var(--card-elev);
+  transition: background .28s ease, box-shadow .28s ease, transform .12s ease;
+}
+.hero-card:hover{ transform: translateY(-4px); }
+.hero-left h2{ color:var(--brand-1); margin:0 0 8px 0; font-size:1.5rem; }
+.hero-left p{ color:var(--muted); margin:0 0 12px 0; }
+
+/* Package grid & cards */
+.package-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:16px; }
+.pkg-card{
+  background: var(--card);
+  padding:16px; border-radius:12px;
+  box-shadow:0 8px 22px var(--card-elev);
+  position:relative; transition: transform .18s, box-shadow .18s, background .28s;
+  text-align:left;
+}
+.pkg-card:hover{ transform: translateY(-6px); box-shadow: 0 14px 44px rgba(10,10,30,0.10); }
+.pkg-badge{ position:absolute; top:12px; right:12px; background:var(--accent); color:var(--brand-1); padding:6px 10px; border-radius:999px; font-weight:600; font-size:0.85rem; }
+
+/* Buttons */
+.btn{ padding:8px 12px; border-radius:10px; font-weight:700; text-decoration:none; display:inline-block; cursor:pointer; }
+.btn-choose{ background:var(--brand-1); color:#fff; box-shadow: 0 8px 20px rgba(92,39,163,0.09); border: none; }
+.btn-ghost{
+  background: transparent;
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.04);
+  transition: background .18s, border-color .18s;
+}
+.btn-ghost:hover{ background: rgba(0,0,0,0.04); }
+
+/* Upload area */
+.upload-panel{
+  width:100%; max-width:900px;
+  background: var(--card); padding:1.5rem; border-radius:12px;
+  box-shadow:0 12px 30px var(--card-elev); text-align:left;
+}
+.dropzone{ border:2px dashed rgba(0,0,0,0.06); padding:2rem; border-radius:10px; text-align:center; cursor:pointer; margin-bottom:1rem; position:relative; transition: background .18s, border-color .18s; }
+.dropzone.dragover{ background: rgba(92,39,163,0.03); border-color:var(--brand-1); }
+.dropzone input[type=file]{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.preview-img{ max-width:220px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+
+/* Quick actions & floating */
+.quick-actions{ position:fixed; right:18px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:1200; }
+.qa-btn{ width:48px; height:48px; border-radius:999px; border:none; background:var(--brand-1); color:#fff; box-shadow:0 10px 30px rgba(92,39,163,0.12); }
+
+/* Footer */
+.footer{ margin-top:28px; padding:18px 0; background: linear-gradient(90deg,var(--brand-1),var(--brand-2)); color:#fff; text-align:center; }
+
+/* Small utility: glass look for hero illustrations or promos */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 22px var(--card-elev);
+  padding: 12px;
+}
+
+/* focus accessibility */
+a:focus, button:focus, input:focus {
+  outline: 3px solid rgba(91,38,163,0.12);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width:900px){
+  .wrap{ flex-direction:column; padding:0 12px; }
+  .sidebar{ width:100%; }
+  .hero-card{ flex-direction:column; align-items:flex-start; }
+}
+
+/* ---- Dark Mode Sync Patch (kept as final fallback) ---- */
+.sidebar, .hero-card, .pkg-card, .upload-panel, .dropzone, .feature-card, .home, .options-hero {
+  background: var(--card) !important;
+  color: var(--text) !important;
+}
+.sidebar h4, .pkg-card h3, .hero-left h2, .hero-left p, .feature-card p, .footer, .topbar .logo {
+  color: var(--text) !important;
+}
+.side-link:hover { background: rgba(255,255,255,0.02) !important; }
+.btn-ghost { background: transparent !important; color: var(--text) !important; border-color: rgba(255,255,255,0.06) !important; }
+
+/* Loading overlay (Raiden chibi) */
+.loading-overlay{
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(7,6,15,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 4000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+.loading-overlay.active{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* container for image + bar */
+.loading-box{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  padding: 18px 22px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  transform: translateY(8px);
+}
+
+/* raiden image */
+.loading-box img{
+  width: 96px;
+  height: auto;
+  display:block;
+  border-radius:10px;
+  image-rendering: optimizeQuality;
+  transform-origin: center;
+  animation: bob 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 6px 20px rgba(0,0,0,0.45));
+}
+
+/* animated "now loading" text and progress bar */
+.loading-meta{ display:flex; flex-direction:column; gap:8px; min-width:240px; color: #fff; }
+.loading-meta .txt{ font-weight:700; font-size:1rem; letter-spacing:0.2px; color: #fff; }
+.loading-bar {
+  height: 8px;
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  overflow:hidden;
+  position:relative;
+}
+.loading-progress {
+  position:absolute;
+  left: -40%;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.55));
+  transform: translateX(0);
+  animation: progress 1.2s linear infinite;
+}
+
+/* small spinner in corner */
+.loading-spinner{
+  width: 36px; height:36px; border-radius:50%;
+  border: 3px solid rgba(255,255,255,0.12);
+  border-top-color: rgba(255,255,255,0.92);
+  animation: spin 0.85s linear infinite;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* animations */
+@keyframes bob {
+  0%   { transform: translateY(0) rotate(-1deg); }
+  50%  { transform: translateY(-6px) rotate(1deg); }
+  100% { transform: translateY(0) rotate(-1deg); }
+}
+@keyframes progress {
+  0%   { left: -40%; width: 40%; }
+  50%  { left: 20%; width: 60%; }
+  100% { left: 120%; width: 40%; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* mobile tweak */
+@media (max-width:520px){
+  .loading-box{ padding:12px; gap:10px; }
+  .loading-box img{ width:72px; }
+  .loading-meta .txt{ font-size:0.95rem; }
+}
+/* Quick fix: sembunyikan duplicate tiny nav that sits under topbar */
+/* jika duplikat memang ada, ini akan sembunyikan elemen nav kecil tanpa mengganggu header utama */
+.header-duplicate-fix, .small-top-links {
+  display: none !important;
+}
+
+/* fallback: if nav-actions accidentally duplicated as an extra nav inside topbar, hide very small links */
+.topbar a { line-height: 1.6; }
+.topbar a[style*="font-size:0.8rem"], .topbar .tiny-links { display:none !important; }
+/* Ensure starfield never blocks clicks */
+#starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none !important; /* never block pointer */
+  z-index: -50 !important;
+}
+
+/* Loading overlay should only capture clicks when active */
+.loading-overlay {
+  pointer-events: none; /* non-active overlay does not block clicks */
+  z-index: 4000;
+}
+.loading-overlay.active {
+  pointer-events: auto; /* only when visible */
+}
+
+/* Ensure theme toggle & quick actions are top-most and clickable */
+.theme-toggle {
+  z-index: 50010 !important;    /* high value to beat overlays */
+  pointer-events: auto !important;
+  position: fixed; /* keep fixed if not already */
+  right: 18px;
+  bottom: 88px;
+}
+
+/* quick actions bubble */
+.quick-actions { z-index: 50005 !important; pointer-events: auto !important; }
+
+/* If you used container stacking z-index:10 earlier, make sure they don't exceed quick actions */
+.wrap, .topbar, .sidebar, .mainpane, .footer {
+  z-index: 10; /* safe low value */
+}
+
+/* ===================
+   Quick patches: fix duplicate tiny nav & clickable toggle
+   =================== */
+
+/* 1) Make sure starfield never blocks pointer */
+#starfield { pointer-events: none !important; z-index: -50 !important; }
+
+/* 2) Make loading overlay non-blocking when hidden */
+.loading-overlay { pointer-events: none; }
+.loading-overlay.active { pointer-events: auto; z-index: 4000; }
+
+/* 3) Make toggle + quick-actions topmost */
+.theme-toggle { z-index: 50010 !important; pointer-events: auto !important; }
+.quick-actions { z-index: 50005 !important; pointer-events: auto !important; }
+
+/* 4) temporary hide extra tiny nav if present */
+.header-duplicate-fix, .small-top-links, .tiny-nav { display:none !important; }
+/* Quick CSS patch for AuthWrite
+   - Ensures starfield & inactive overlays don't block clicks
+   - Makes theme toggle + quick-actions clickable above overlays
+   - Hides small duplicate nav if present
+   - Adds defensive rules to keep overlays accessible only when active
+
+   Paste this at the END of your public/css/style.css (or resources/css/app.css)
+*/
+
+/* ---- Starfield: never block pointer events and stay behind UI ---- */
+#starfield {
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: -50 !important;
+}
+#starfield canvas { display:block; width:100%; height:100%; }
+
+/* ---- Loading overlay: only capture pointer when active ---- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7,6,15,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 4000;
+  opacity: 0;
+  pointer-events: none; /* non-active overlays do not block clicks */
+  transition: opacity .18s ease, visibility .18s ease;
+  visibility: hidden;
+}
+.loading-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; /* only active overlay captures pointer */
+}
+
+/* Keep loading-box accessible but visually centered */
+.loading-box {
+  display:flex; gap:18px; align-items:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  padding: 18px 22px; border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  transform: translateY(8px);
+}
+
+/* ---- Ensure toggle + quick-actions are always on top and clickable ---- */
+.theme-toggle {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 88px !important;
+  z-index: 50010 !important; /* very high to beat overlays */
+  pointer-events: auto !important;
+}
+.quick-actions {
+  z-index: 50005 !important;
+  pointer-events: auto !important;
+}
+
+/* Also ensure individual quick-action buttons are clickable */
+.quick-actions .qa-btn, .theme-toggle { cursor: pointer; }
+
+/* ---- Defensive: lower z-index of content containers so overlays sit above visually but below toggle ---- */
+.wrap, .topbar, .sidebar, .mainpane, .footer {
+  position: relative;
+  z-index: 10; /* keep low so top controls can float above */
+}
+
+/* ---- Hide tiny/duplicate nav that sometimes renders under header (temporary patch) ---- */
+.header-duplicate-fix, .small-top-links, .tiny-nav, .tiny-header-links { display:none !important; }
+
+/* Fallback selector: if the duplicate appears as an extra <nav> with a specific small height */
+nav[role="small"], nav.small, .topbar + nav { display: none !important; }
+
+/* ---- Accessibility: ensure focusable controls remain visible above overlays ---- */
+.theme-toggle:focus { outline: 3px solid rgba(91,38,163,0.16); outline-offset: 3px; }
+.quick-actions .qa-btn:focus { outline: 3px solid rgba(91,38,163,0.12); outline-offset: 2px; }
+
+/* ---- Developer debug helper (uncomment if you need to visualize covering elements) ---- */
+/*
+.cover-debug { outline: 2px dashed rgba(255,0,0,0.6) !important; }
+*/
+
+/* ---- Small mobile tweak: move theme toggle slightly up if quick-actions overlap ---- */
+@media (max-width:520px){
+  .theme-toggle { bottom: 110px !important; right: 12px !important; }
+}
+/* ---------------------------
+   AuthWrite: Final UI patch
+   - Fix clickable toggle & quick-actions
+   - Ensure overlays/starfield don't block pointer
+   - Hide small duplicate nav (temporary)
+   Paste at end of public/css/style.css or resources/css/app.css
+   --------------------------- */
+
+/* Starfield: never block pointer events and stay behind UI */
+#starfield {
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: -50 !important;
+}
+#starfield canvas { display:block; width:100%; height:100%; }
+
+/* Loading overlay: only capture pointer when active */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7,6,15,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 4000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, visibility .18s ease;
+  visibility: hidden;
+}
+.loading-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Loading box (contents) */
+.loading-box {
+  display:flex;
+  gap:18px;
+  align-items:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  padding: 18px 22px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  transform: translateY(8px);
+}
+
+/* Make toggle + quick-actions always on top and clickable */
+.theme-toggle {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 88px !important;
+  z-index: 50010 !important;
+  pointer-events: auto !important;
+}
+.quick-actions {
+  z-index: 50005 !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure quick-action buttons are clickable */
+.quick-actions .qa-btn, .theme-toggle { cursor: pointer; }
+
+/* Keep main content below floating UI */
+.wrap, .topbar, .sidebar, .mainpane, .footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Temporary: hide extra tiny nav that appears under the header */
+.header-duplicate-fix, .small-top-links, .tiny-nav, .tiny-header-links,
+nav[role="small"], nav.small, .topbar + nav { display: none !important; }
+
+/* Accessibility focus rings above everything */
+.theme-toggle:focus { outline: 3px solid rgba(91,38,163,0.16); outline-offset: 3px; }
+.quick-actions .qa-btn:focus { outline: 3px solid rgba(91,38,163,0.12); outline-offset: 2px; }
+
+/* Mobile tweak: lift toggle if quick-actions overlap */
+@media (max-width:520px){
+  .theme-toggle { bottom: 110px !important; right: 12px !important; }
+}
